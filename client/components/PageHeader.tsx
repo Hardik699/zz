@@ -78,9 +78,7 @@ export function PageHeader({
 
         {/* Actions */}
         {actions && (
-          <div className="flex items-center gap-2 sm:gap-3">
-            {actions}
-          </div>
+          <div className="flex items-center gap-2 sm:gap-3">{actions}</div>
         )}
       </div>
     </div>

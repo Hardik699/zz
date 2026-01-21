@@ -237,7 +237,10 @@ export default function RMManagement() {
   const totalPages = Math.ceil(filteredRawMaterials.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const paginatedRawMaterials = filteredRawMaterials.slice(startIndex, endIndex);
+  const paginatedRawMaterials = filteredRawMaterials.slice(
+    startIndex,
+    endIndex,
+  );
 
   const handleItemsPerPageChange = (value: string) => {
     setItemsPerPage(parseInt(value));
@@ -564,7 +567,9 @@ export default function RMManagement() {
           title="Raw Material Management"
           description="Manage all raw materials and track vendor prices"
           breadcrumbs={[{ label: "Raw Material Management" }]}
-          icon={<Package className="w-6 h-6 text-teal-600 dark:text-teal-400" />}
+          icon={
+            <Package className="w-6 h-6 text-teal-600 dark:text-teal-400" />
+          }
           actions={headerActions}
         />
         <div className="space-y-4">
@@ -771,7 +776,8 @@ export default function RMManagement() {
               <div className="flex items-center gap-6">
                 <span className="text-sm text-slate-600 dark:text-slate-400 font-medium">
                   <span className="font-semibold text-slate-900 dark:text-slate-200">
-                    {startIndex + 1}-{Math.min(endIndex, filteredRawMaterials.length)}
+                    {startIndex + 1}-
+                    {Math.min(endIndex, filteredRawMaterials.length)}
                   </span>{" "}
                   of{" "}
                   <span className="font-semibold text-slate-900 dark:text-slate-200">
@@ -788,8 +794,14 @@ export default function RMManagement() {
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="text-sm text-slate-600 dark:text-slate-400 font-medium min-w-[80px] text-center">
-                    Page <span className="font-bold text-slate-900 dark:text-slate-200">{currentPage}</span> of{" "}
-                    <span className="font-bold text-slate-900 dark:text-slate-200">{totalPages || 1}</span>
+                    Page{" "}
+                    <span className="font-bold text-slate-900 dark:text-slate-200">
+                      {currentPage}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-bold text-slate-900 dark:text-slate-200">
+                      {totalPages || 1}
+                    </span>
                   </span>
                   <button
                     onClick={handleNextPage}
@@ -804,7 +816,6 @@ export default function RMManagement() {
             </div>
           </div>
         </div>
-
       </>
     </Layout>
   );

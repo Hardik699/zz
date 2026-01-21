@@ -709,7 +709,13 @@ export default function RMCManagement() {
     const s = u.toLowerCase().trim();
     if (s.includes("kg") || s.includes("kilogram")) return "kg";
     if (s === "g" || s.includes("gram")) return "g";
-    if (s.includes("lit") || s === "l" || s.includes("ltr") || s.includes("litre")) return "L";
+    if (
+      s.includes("lit") ||
+      s === "l" ||
+      s.includes("ltr") ||
+      s.includes("litre")
+    )
+      return "L";
     if (s.includes("ml")) return "ml";
     if (s.includes("piece") || s.includes("pc") || s === "pcs") return "pcs";
     return u;
@@ -862,16 +868,13 @@ export default function RMCManagement() {
             All Recipes
           </h2>
           <p className="text-sm text-teal-700 dark:text-teal-400">
-            <span className="font-semibold">
-              {recipes.length}
-            </span>{" "}
-            recipe{recipes.length !== 1 ? "s" : ""} found
+            <span className="font-semibold">{recipes.length}</span> recipe
+            {recipes.length !== 1 ? "s" : ""} found
           </p>
         </div>
 
         {/* All Recipes Table */}
         <div className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl shadow-lg overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
-
           {tableLoading ? (
             <div className="p-8 text-center">
               <div className="inline-block w-8 h-8 border-4 border-teal-500 border-t-transparent rounded-full animate-spin" />
@@ -963,8 +966,14 @@ export default function RMCManagement() {
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                     <span className="text-sm text-slate-600 dark:text-slate-400 font-medium min-w-[80px] text-center">
-                      Page <span className="font-bold text-slate-900 dark:text-slate-200">{currentPage}</span> of{" "}
-                      <span className="font-bold text-slate-900 dark:text-slate-200">{totalPages || 1}</span>
+                      Page{" "}
+                      <span className="font-bold text-slate-900 dark:text-slate-200">
+                        {currentPage}
+                      </span>{" "}
+                      of{" "}
+                      <span className="font-bold text-slate-900 dark:text-slate-200">
+                        {totalPages || 1}
+                      </span>
                     </span>
                     <button
                       onClick={handleNextPage}
@@ -991,7 +1000,9 @@ export default function RMCManagement() {
                     {editingRecipeId ? "Edit Recipe" : "Add New Recipe"}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                    {editingRecipeId ? "Update recipe details and raw materials" : "Create a new recipe with raw materials"}
+                    {editingRecipeId
+                      ? "Update recipe details and raw materials"
+                      : "Create a new recipe with raw materials"}
                   </p>
                 </div>
                 <button
@@ -1792,54 +1803,89 @@ export default function RMCManagement() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <p className="text-sm text-slate-600">Name</p>
-                    <p className="font-semibold text-slate-900">{selectedRecipeForView.name}</p>
+                    <p className="font-semibold text-slate-900">
+                      {selectedRecipeForView.name}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Batch Size</p>
-                    <p className="font-semibold text-slate-900">{selectedRecipeForView.batchSize} {selectedRecipeForView.unitName}</p>
+                    <p className="font-semibold text-slate-900">
+                      {selectedRecipeForView.batchSize}{" "}
+                      {selectedRecipeForView.unitName}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Yield</p>
-                    <p className="font-semibold text-slate-900">{selectedRecipeForView.yield ?? "-"}</p>
+                    <p className="font-semibold text-slate-900">
+                      {selectedRecipeForView.yield ?? "-"}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Moisture %</p>
-                    <p className="font-semibold text-slate-900">{selectedRecipeForView.moisturePercentage ?? "-"}</p>
+                    <p className="font-semibold text-slate-900">
+                      {selectedRecipeForView.moisturePercentage ?? "-"}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Total RM Cost</p>
-                    <p className="font-semibold text-teal-600">₹{selectedRecipeForView.totalRawMaterialCost.toFixed(2)}</p>
+                    <p className="font-semibold text-teal-600">
+                      ₹{selectedRecipeForView.totalRawMaterialCost.toFixed(2)}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Price per Unit</p>
-                    <p className="font-semibold text-green-600">₹{selectedRecipeForView.pricePerUnit.toFixed(2)}</p>
+                    <p className="font-semibold text-green-600">
+                      ₹{selectedRecipeForView.pricePerUnit.toFixed(2)}
+                    </p>
                   </div>
                 </div>
 
                 <div>
                   <h4 className="font-semibold mb-2">Recipe Items</h4>
                   {viewRecipeItems.length === 0 ? (
-                    <p className="text-sm text-slate-500">No items found for this recipe.</p>
+                    <p className="text-sm text-slate-500">
+                      No items found for this recipe.
+                    </p>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full">
                         <thead className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
                           <tr>
-                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">Raw Material</th>
-                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">Qty</th>
-                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">Unit</th>
-                            <th className="px-4 py-2 text-right text-xs font-semibold text-slate-600">Price</th>
-                            <th className="px-4 py-2 text-right text-xs font-semibold text-slate-600">Total</th>
+                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">
+                              Raw Material
+                            </th>
+                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">
+                              Qty
+                            </th>
+                            <th className="px-4 py-2 text-left text-xs font-semibold text-slate-600">
+                              Unit
+                            </th>
+                            <th className="px-4 py-2 text-right text-xs font-semibold text-slate-600">
+                              Price
+                            </th>
+                            <th className="px-4 py-2 text-right text-xs font-semibold text-slate-600">
+                              Total
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
                           {viewRecipeItems.map((it, idx) => (
                             <tr key={idx}>
-                              <td className="px-4 py-3 text-sm font-medium text-slate-900">{it.rawMaterialName}</td>
-                              <td className="px-4 py-3 text-sm text-slate-600">{it.quantity}</td>
-                              <td className="px-4 py-3 text-sm text-slate-600">{it.unitName}</td>
-                              <td className="px-4 py-3 text-sm font-medium text-slate-900 text-right">₹{it.price.toFixed(2)}</td>
-                              <td className="px-4 py-3 text-sm font-semibold text-teal-600 text-right">₹{it.totalPrice.toFixed(2)}</td>
+                              <td className="px-4 py-3 text-sm font-medium text-slate-900">
+                                {it.rawMaterialName}
+                              </td>
+                              <td className="px-4 py-3 text-sm text-slate-600">
+                                {it.quantity}
+                              </td>
+                              <td className="px-4 py-3 text-sm text-slate-600">
+                                {it.unitName}
+                              </td>
+                              <td className="px-4 py-3 text-sm font-medium text-slate-900 text-right">
+                                ₹{it.price.toFixed(2)}
+                              </td>
+                              <td className="px-4 py-3 text-sm font-semibold text-teal-600 text-right">
+                                ₹{it.totalPrice.toFixed(2)}
+                              </td>
                             </tr>
                           ))}
                         </tbody>
@@ -1909,7 +1955,9 @@ export default function RMCManagement() {
                             </div>
                           ) : null}
 
-                          <div className="font-semibold">{log.fieldChanged}</div>
+                          <div className="font-semibold">
+                            {log.fieldChanged}
+                          </div>
                           <div className="text-sm text-slate-700">
                             Old: {JSON.stringify(log.oldValue)}
                           </div>
@@ -1935,275 +1983,283 @@ export default function RMCManagement() {
             }}
             className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-slate-200/50 dark:border-slate-700/50"
           >
-              <div className="p-4 sm:p-6 md:p-8 border-b-2 border-teal-100 dark:border-teal-900/50 flex items-center justify-between sticky top-0 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  Recipe Comparison
-                </h3>
+            <div className="p-4 sm:p-6 md:p-8 border-b-2 border-teal-100 dark:border-teal-900/50 flex items-center justify-between sticky top-0 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Recipe Comparison
+              </h3>
+              <button
+                onClick={() => {
+                  setShowComparisonView(false);
+                  setComparisonData({ old: null, new: null });
+                }}
+                className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-8">
+              <div className="grid grid-cols-3 gap-4 mb-8">
+                {/* Old Version */}
+                <div className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-lg p-6">
+                  <h4 className="font-bold text-red-900 dark:text-red-200 mb-4 flex items-center gap-2">
+                    <TrendingDown className="w-5 h-5" />
+                    Old Version
+                  </h4>
+                  <div className="space-y-2 text-sm">
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Date:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        {formatDate(comparisonData.old.snapshotDate)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Total Cost:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        ₹{comparisonData.old.totalRawMaterialCost.toFixed(2)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Price/Unit:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        ₹{comparisonData.old.pricePerUnit.toFixed(2)}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* New Version */}
+                <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-lg p-6">
+                  <h4 className="font-bold text-green-900 dark:text-green-200 mb-4 flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5" />
+                    New Version
+                  </h4>
+                  <div className="space-y-2 text-sm">
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Date:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        {formatDate(comparisonData.new.snapshotDate)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Total Cost:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        ₹{comparisonData.new.totalRawMaterialCost.toFixed(2)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Price/Unit:
+                      </span>{" "}
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        ₹{comparisonData.new.pricePerUnit.toFixed(2)}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Differences */}
+                <div className="bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-blue-800 rounded-lg p-6">
+                  <h4 className="font-bold text-teal-900 dark:text-teal-200 mb-4">
+                    Difference Summary
+                  </h4>
+                  <div className="space-y-2 text-sm">
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Cost Difference:
+                      </span>{" "}
+                      <span
+                        className={`font-semibold ${
+                          comparisonData.new.totalRawMaterialCost >
+                          comparisonData.old.totalRawMaterialCost
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-green-600 dark:text-green-400"
+                        }`}
+                      >
+                        ₹
+                        {(
+                          comparisonData.new.totalRawMaterialCost -
+                          comparisonData.old.totalRawMaterialCost
+                        ).toFixed(2)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        Unit Price Difference:
+                      </span>{" "}
+                      <span
+                        className={`font-semibold ${
+                          comparisonData.new.pricePerUnit >
+                          comparisonData.old.pricePerUnit
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-green-600 dark:text-green-400"
+                        }`}
+                      >
+                        ₹
+                        {(
+                          comparisonData.new.pricePerUnit -
+                          comparisonData.old.pricePerUnit
+                        ).toFixed(2)}
+                      </span>
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+                      % Change:{" "}
+                      <span className="font-semibold">
+                        {(
+                          ((comparisonData.new.pricePerUnit -
+                            comparisonData.old.pricePerUnit) /
+                            comparisonData.old.pricePerUnit) *
+                          100
+                        ).toFixed(2)}
+                        %
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Items Comparison Table */}
+              <div className="table-responsive">
+                <h4 className="font-bold text-slate-900 dark:text-white mb-4">
+                  Raw Material Changes
+                </h4>
+                <table className="w-full">
+                  <thead className="bg-slate-100 dark:bg-slate-700 border-b border-slate-200 dark:border-slate-600">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        RM Name
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Old Price
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        New Price
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Old Total
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        New Total
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Difference
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                    {comparisonData.new.items.map((newItem) => {
+                      const oldItem = comparisonData.old.items.find(
+                        (item) => item.rawMaterialId === newItem.rawMaterialId,
+                      );
+
+                      if (!oldItem) return null;
+
+                      const priceDiff = newItem.price - oldItem.price;
+                      const totalDiff = newItem.totalPrice - oldItem.totalPrice;
+
+                      return (
+                        <tr
+                          key={newItem.rawMaterialId}
+                          className={
+                            totalDiff !== 0
+                              ? "bg-yellow-50 dark:bg-yellow-950"
+                              : ""
+                          }
+                        >
+                          <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
+                            {newItem.rawMaterialName}
+                          </td>
+                          <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                            ₹{oldItem.price.toFixed(2)}
+                            {formatUnit(oldItem.unitName)
+                              ? ` / ${formatUnit(oldItem.unitName)}`
+                              : formatUnit(newItem.unitName)
+                                ? ` / ${formatUnit(newItem.unitName)}`
+                                : ""}
+                          </td>
+                          <td
+                            className={`px-4 py-3 text-sm font-semibold ${
+                              priceDiff > 0
+                                ? "text-red-600 dark:text-red-400"
+                                : priceDiff < 0
+                                  ? "text-green-600 dark:text-green-400"
+                                  : "text-slate-900 dark:text-white"
+                            }`}
+                          >
+                            ₹{newItem.price.toFixed(2)}
+                            {formatUnit(newItem.unitName)
+                              ? ` / ${formatUnit(newItem.unitName)}`
+                              : formatUnit(oldItem.unitName)
+                                ? ` / ${formatUnit(oldItem.unitName)}`
+                                : ""}
+                          </td>
+                          <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                            ₹{oldItem.totalPrice.toFixed(2)}
+                          </td>
+                          <td
+                            className={`px-4 py-3 text-sm font-semibold ${
+                              totalDiff > 0
+                                ? "text-red-600 dark:text-red-400"
+                                : totalDiff < 0
+                                  ? "text-green-600 dark:text-green-400"
+                                  : "text-slate-900 dark:text-white"
+                            }`}
+                          >
+                            ₹{newItem.totalPrice.toFixed(2)}
+                          </td>
+                          <td
+                            className={`px-4 py-3 text-sm font-semibold ${
+                              totalDiff > 0
+                                ? "text-red-600 dark:text-red-400"
+                                : totalDiff < 0
+                                  ? "text-green-600 dark:text-green-400"
+                                  : "text-slate-600 dark:text-slate-400"
+                            }`}
+                          >
+                            {totalDiff > 0 ? "+" : ""}
+                            {totalDiff.toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-6 flex gap-3">
+                <button
+                  onClick={() => {
+                    setShowComparisonView(false);
+                    setComparisonData({ old: null, new: null });
+                    setShowHistoryModal(true);
+                  }}
+                  className="flex-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold py-2.5 px-4 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors flex items-center justify-center gap-2"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Back to History
+                </button>
                 <button
                   onClick={() => {
                     setShowComparisonView(false);
                     setComparisonData({ old: null, new: null });
                   }}
-                  className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                  className="px-6 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-lg transition-colors"
                 >
-                  <X className="w-6 h-6" />
+                  Close
                 </button>
               </div>
-
-              <div className="p-8">
-                <div className="grid grid-cols-3 gap-4 mb-8">
-                  {/* Old Version */}
-                  <div className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-lg p-6">
-                    <h4 className="font-bold text-red-900 dark:text-red-200 mb-4 flex items-center gap-2">
-                      <TrendingDown className="w-5 h-5" />
-                      Old Version
-                    </h4>
-                    <div className="space-y-2 text-sm">
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Date:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          {formatDate(comparisonData.old.snapshotDate)}
-                        </span>
-                      </p>
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Total Cost:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          ₹{comparisonData.old.totalRawMaterialCost.toFixed(2)}
-                        </span>
-                      </p>
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Price/Unit:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          ₹{comparisonData.old.pricePerUnit.toFixed(2)}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* New Version */}
-                  <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-lg p-6">
-                    <h4 className="font-bold text-green-900 dark:text-green-200 mb-4 flex items-center gap-2">
-                      <TrendingUp className="w-5 h-5" />
-                      New Version
-                    </h4>
-                    <div className="space-y-2 text-sm">
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Date:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          {formatDate(comparisonData.new.snapshotDate)}
-                        </span>
-                      </p>
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Total Cost:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          ₹{comparisonData.new.totalRawMaterialCost.toFixed(2)}
-                        </span>
-                      </p>
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Price/Unit:
-                        </span>{" "}
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          ₹{comparisonData.new.pricePerUnit.toFixed(2)}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Differences */}
-                  <div className="bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-blue-800 rounded-lg p-6">
-                    <h4 className="font-bold text-teal-900 dark:text-teal-200 mb-4">
-                      Difference Summary
-                    </h4>
-                    <div className="space-y-2 text-sm">
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Cost Difference:
-                        </span>{" "}
-                        <span
-                          className={`font-semibold ${
-                            comparisonData.new.totalRawMaterialCost >
-                            comparisonData.old.totalRawMaterialCost
-                              ? "text-red-600 dark:text-red-400"
-                              : "text-green-600 dark:text-green-400"
-                          }`}
-                        >
-                          ₹
-                          {(
-                            comparisonData.new.totalRawMaterialCost -
-                            comparisonData.old.totalRawMaterialCost
-                          ).toFixed(2)}
-                        </span>
-                      </p>
-                      <p>
-                        <span className="text-slate-600 dark:text-slate-400">
-                          Unit Price Difference:
-                        </span>{" "}
-                        <span
-                          className={`font-semibold ${
-                            comparisonData.new.pricePerUnit >
-                            comparisonData.old.pricePerUnit
-                              ? "text-red-600 dark:text-red-400"
-                              : "text-green-600 dark:text-green-400"
-                          }`}
-                        >
-                          ₹
-                          {(
-                            comparisonData.new.pricePerUnit -
-                            comparisonData.old.pricePerUnit
-                          ).toFixed(2)}
-                        </span>
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
-                        % Change:{" "}
-                        <span className="font-semibold">
-                          {(
-                            ((comparisonData.new.pricePerUnit -
-                              comparisonData.old.pricePerUnit) /
-                              comparisonData.old.pricePerUnit) *
-                            100
-                          ).toFixed(2)}
-                          %
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Items Comparison Table */}
-                <div className="table-responsive">
-                  <h4 className="font-bold text-slate-900 dark:text-white mb-4">
-                    Raw Material Changes
-                  </h4>
-                  <table className="w-full">
-                    <thead className="bg-slate-100 dark:bg-slate-700 border-b border-slate-200 dark:border-slate-600">
-                      <tr>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          RM Name
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          Old Price
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          New Price
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          Old Total
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          New Total
-                        </th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          Difference
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
-                      {comparisonData.new.items.map((newItem) => {
-                        const oldItem = comparisonData.old.items.find(
-                          (item) =>
-                            item.rawMaterialId === newItem.rawMaterialId,
-                        );
-
-                        if (!oldItem) return null;
-
-                        const priceDiff = newItem.price - oldItem.price;
-                        const totalDiff =
-                          newItem.totalPrice - oldItem.totalPrice;
-
-                        return (
-                          <tr
-                            key={newItem.rawMaterialId}
-                            className={
-                              totalDiff !== 0
-                                ? "bg-yellow-50 dark:bg-yellow-950"
-                                : ""
-                            }
-                          >
-                            <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
-                              {newItem.rawMaterialName}
-                            </td>
-                            <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
-                              ₹{oldItem.price.toFixed(2)}{formatUnit(oldItem.unitName) ? ` / ${formatUnit(oldItem.unitName)}` : formatUnit(newItem.unitName) ? ` / ${formatUnit(newItem.unitName)}` : ""}
-                            </td>
-                            <td
-                              className={`px-4 py-3 text-sm font-semibold ${
-                                priceDiff > 0
-                                  ? "text-red-600 dark:text-red-400"
-                                  : priceDiff < 0
-                                    ? "text-green-600 dark:text-green-400"
-                                    : "text-slate-900 dark:text-white"
-                              }`}
-                            >
-                              ₹{newItem.price.toFixed(2)}{formatUnit(newItem.unitName) ? ` / ${formatUnit(newItem.unitName)}` : formatUnit(oldItem.unitName) ? ` / ${formatUnit(oldItem.unitName)}` : ""}
-                            </td>
-                            <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
-                              ₹{oldItem.totalPrice.toFixed(2)}
-                            </td>
-                            <td
-                              className={`px-4 py-3 text-sm font-semibold ${
-                                totalDiff > 0
-                                  ? "text-red-600 dark:text-red-400"
-                                  : totalDiff < 0
-                                    ? "text-green-600 dark:text-green-400"
-                                    : "text-slate-900 dark:text-white"
-                              }`}
-                            >
-                              ₹{newItem.totalPrice.toFixed(2)}
-                            </td>
-                            <td
-                              className={`px-4 py-3 text-sm font-semibold ${
-                                totalDiff > 0
-                                  ? "text-red-600 dark:text-red-400"
-                                  : totalDiff < 0
-                                    ? "text-green-600 dark:text-green-400"
-                                    : "text-slate-600 dark:text-slate-400"
-                              }`}
-                            >
-                              {totalDiff > 0 ? "+" : ""}
-                              {totalDiff.toFixed(2)}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div className="mt-6 flex gap-3">
-                  <button
-                    onClick={() => {
-                      setShowComparisonView(false);
-                      setComparisonData({ old: null, new: null });
-                      setShowHistoryModal(true);
-                    }}
-                    className="flex-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold py-2.5 px-4 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors flex items-center justify-center gap-2"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    Back to History
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowComparisonView(false);
-                      setComparisonData({ old: null, new: null });
-                    }}
-                    className="px-6 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-lg transition-colors"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </Modal>
+            </div>
+          </Modal>
         )}
       </div>
     </Layout>
