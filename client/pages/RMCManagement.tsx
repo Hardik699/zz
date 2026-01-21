@@ -1468,7 +1468,7 @@ export default function RMCManagement() {
                         <button
                           type="button"
                           onClick={handleAddRecipeItem}
-                          className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+                          className="flex-1 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
                         >
                           <Plus className="w-4 h-4" />
                           {editingItemIndex !== null
@@ -1489,7 +1489,7 @@ export default function RMCManagement() {
                             setItemErrors({});
                             setEditingItemIndex(null);
                           }}
-                          className="px-6 bg-slate-300 dark:bg-slate-600 text-slate-700 dark:text-slate-300 font-semibold py-2.5 rounded-lg hover:bg-slate-400 dark:hover:bg-slate-500 transition-colors"
+                          className="px-6 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold py-2.5 rounded-lg transition-all shadow-sm"
                         >
                           Cancel
                         </button>
