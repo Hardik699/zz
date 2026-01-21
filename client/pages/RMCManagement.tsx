@@ -986,12 +986,17 @@ export default function RMCManagement() {
 
         {/* Add Recipe Modal */}
         {showAddRecipeForm && (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
-            <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-5xl w-full max-h-[95vh] overflow-y-auto border border-slate-200/50 dark:border-slate-700/50">
-              <div className="p-4 sm:p-6 md:p-8 border-b-2 border-teal-100 dark:border-teal-900/50 flex items-center justify-between sticky top-0 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  {editingRecipeId ? "Edit Recipe" : "Add New Recipe"}
-                </h3>
+          <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-5xl w-full max-h-[95vh] overflow-y-auto border border-slate-200/50 dark:border-slate-700/50 ring-1 ring-slate-900/5">
+              <div className="p-4 sm:p-6 md:p-8 border-b-2 border-gradient-to-r from-teal-200 to-cyan-200 dark:border-teal-900/50 flex items-center justify-between sticky top-0 bg-gradient-to-r from-white via-slate-50 to-white dark:from-slate-800 dark:via-slate-800 dark:to-slate-800">
+                <div>
+                  <h3 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">
+                    {editingRecipeId ? "Edit Recipe" : "Add New Recipe"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    {editingRecipeId ? "Update recipe details and raw materials" : "Create a new recipe with raw materials"}
+                  </p>
+                </div>
                 <button
                   onClick={() => {
                     setShowAddRecipeForm(false);
@@ -1007,7 +1012,7 @@ export default function RMCManagement() {
                     setEditingRecipeId(null);
                     setEditingItemIndex(null);
                   }}
-                  className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                  className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-lg transition-colors"
                 >
                   <X className="w-6 h-6" />
                 </button>
