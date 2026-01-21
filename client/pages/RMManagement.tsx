@@ -687,9 +687,9 @@ export default function RMManagement() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px]">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-slate-700/50 dark:to-slate-700/30 border-b-2 border-teal-100 dark:border-teal-900/30">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                    <th className="px-6 py-4 text-left text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                       Code
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
