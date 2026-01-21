@@ -1618,11 +1618,11 @@ export default function RMCManagement() {
                 )}
 
                 {/* Form Buttons */}
-                <div className="form-actions pt-4">
+                <div className="form-actions pt-6 flex gap-3">
                   <button
                     type="submit"
                     disabled={loading || recipeItems.length === 0}
-                    className="flex-1 bg-teal-600 hover:bg-teal-700 disabled:bg-slate-400 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 disabled:from-slate-400 disabled:to-slate-400 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-md hover:shadow-lg disabled:shadow-none flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <>
@@ -1633,7 +1633,7 @@ export default function RMCManagement() {
                       </>
                     ) : (
                       <>
-                        <Plus className="w-4 h-4" />
+                        <Check className="w-5 h-5" />
                         <span>
                           {editingRecipeId ? "Update Recipe" : "Create Recipe"}
                         </span>
