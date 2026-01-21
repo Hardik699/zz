@@ -1262,11 +1262,10 @@ export default function RMCManagement() {
                       <button
                         type="button"
                         onClick={() => setShowAddItemForm(true)}
-                        className="btn btn-primary btn-sm btn-pill bg-green-600 hover:bg-green-700 text-white text-sm"
-                        style={{ boxShadow: "var(--shadow-sm)" }}
+                        className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-all shadow-md hover:shadow-lg"
                       >
                         <Plus className="w-4 h-4" />
-                        <span className="action-label ml-2">Add RM</span>
+                        <span>Add Raw Material</span>
                       </button>
                     )}
                   </div>
