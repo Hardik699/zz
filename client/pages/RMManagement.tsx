@@ -595,9 +595,8 @@ export default function RMManagement() {
           )}
 
           {/* Filter Section */}
-          <div className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-              <div className="w-1.5 h-6 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
+          <div className="bg-cyan-100/80 dark:bg-cyan-900/20 border-l-4 border-l-teal-500 rounded-xl shadow-md p-6 mb-2">
+            <h3 className="text-lg font-bold text-teal-800 dark:text-teal-300 mb-4">
               Filter Results
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
