@@ -812,7 +812,23 @@ export default function RMCManagement() {
   const totals = calculateRecipeTotals();
 
   return (
-    <Layout title="" hideHeader>
+    <Layout title="Raw Material Costing">
+      <PageHeader
+        title="Raw Material Costing"
+        description="Manage recipes and calculate material costs"
+        breadcrumbs={[{ label: "Raw Material Costing" }]}
+        icon={<BookOpen className="w-6 h-6 text-teal-600 dark:text-teal-400" />}
+        actions={
+          <button
+            onClick={() => navigate("/recipe/new")}
+            className="flex items-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:scale-105 whitespace-nowrap"
+          >
+            <Plus className="w-5 h-5" />
+            <span className="hidden sm:inline">Add Recipe</span>
+            <span className="sm:hidden">Add</span>
+          </button>
+        }
+      />
       <div className="space-y-2">
         {/* Message Alert */}
         {message && (
