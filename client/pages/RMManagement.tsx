@@ -719,15 +719,15 @@ export default function RMManagement() {
                       className="hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 dark:hover:from-slate-700/50 dark:hover:to-slate-700/30 transition-all group border-l-4 border-l-transparent hover:border-l-teal-500"
                     >
                       <td
-                        className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white cursor-pointer hover:text-teal-600 dark:hover:text-teal-400"
+                        className="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white cursor-pointer group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors"
                         onClick={() => navigate(`/raw-materials/${rm._id}`)}
                       >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs font-semibold">
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs font-bold group-hover:bg-teal-200 dark:group-hover:bg-teal-900/50 transition-colors">
                           {rm.code.replace("RM", "")}
                         </span>
                       </td>
                       <td
-                        className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white cursor-pointer hover:text-teal-600 dark:hover:text-teal-400"
+                        className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white cursor-pointer group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors"
                         onClick={() => navigate(`/raw-materials/${rm._id}`)}
                       >
                         {rm.name}
