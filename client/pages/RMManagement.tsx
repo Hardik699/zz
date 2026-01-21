@@ -668,12 +668,22 @@ export default function RMManagement() {
           </div>
 
           {/* Raw Materials Table */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200/50 dark:border-slate-700/50 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                <div className="w-1 h-1 rounded-full bg-teal-500"></div>
-                Raw Materials List
-              </h2>
+          <div className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 overflow-hidden">
+            <div className="px-6 py-5 border-b-2 border-teal-100 dark:border-teal-900/50 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50">
+              <div className="flex items-center gap-3">
+                <div className="w-1.5 h-8 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    Raw Materials List
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    <span className="text-teal-600 dark:text-teal-400 font-semibold">
+                      {filteredRawMaterials.length}
+                    </span>{" "}
+                    material{filteredRawMaterials.length !== 1 ? "s" : ""} found
+                  </p>
+                </div>
+              </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px]">
