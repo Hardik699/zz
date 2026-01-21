@@ -1023,8 +1023,9 @@ export default function RMCManagement() {
                 className="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8"
               >
                 {/* Basic Recipe Details */}
-                <div>
-                  <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+                <div className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-700/30 dark:to-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700/50">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                    <div className="w-1 h-6 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
                     Basic Recipe Details
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
