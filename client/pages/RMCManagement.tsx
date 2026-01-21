@@ -16,8 +16,10 @@ import {
   ChevronLeft,
   ChevronRight,
   MoreVertical,
+  BookOpen,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { PageHeader } from "@/components/PageHeader";
 import Modal from "@/components/ui/Modal";
 
 interface Unit {
