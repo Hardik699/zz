@@ -909,10 +909,10 @@ export default function RMCManagement() {
                   {paginatedRecipes.map((recipe) => (
                     <tr
                       key={recipe._id}
-                      className="row-hover hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                      className="row-hover hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 dark:hover:from-slate-700/50 dark:hover:to-slate-700/30 transition-all cursor-pointer group border-l-4 border-l-transparent hover:border-l-teal-500"
                       onClick={() => navigate(`/recipe/${recipe._id}`)}
                     >
-                      <td className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">
+                      <td className="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                         {recipe.code}
                       </td>
                       <td className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">
@@ -921,7 +921,7 @@ export default function RMCManagement() {
                       <td className="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">
                         ₹{recipe.totalRawMaterialCost.toFixed(2)}
                       </td>
-                      <td className="px-6 py-4 text-sm font-semibold text-teal-600 dark:text-teal-400">
+                      <td className="px-6 py-4 text-sm font-bold text-teal-600 dark:text-teal-400 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
                         ₹{recipe.pricePerUnit.toFixed(2)}/{recipe.unitName}
                       </td>
                     </tr>
