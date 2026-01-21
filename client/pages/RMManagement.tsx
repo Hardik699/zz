@@ -10,8 +10,10 @@ import {
   Upload,
   ChevronLeft,
   ChevronRight,
+  Package,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import { PageHeader } from "@/components/PageHeader";
 import {
   DropdownMenu,
   DropdownMenuContent,
