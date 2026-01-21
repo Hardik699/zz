@@ -1272,8 +1272,9 @@ export default function RMCManagement() {
 
                   {/* Add Item Form */}
                   {showAddItemForm && (
-                    <div className="bg-slate-50 dark:bg-slate-700 p-6 rounded-lg mb-4 border border-slate-200 dark:border-slate-600">
-                      <h5 className="font-semibold text-slate-900 dark:text-white mb-4">
+                    <div className="bg-gradient-to-br from-slate-100 to-slate-50 dark:from-slate-600/30 dark:to-slate-700/20 p-6 rounded-xl mb-4 border-2 border-teal-200 dark:border-teal-900/50">
+                      <h5 className="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <Plus className="w-4 h-4 text-emerald-600" />
                         Add Raw Material to Recipe
                       </h5>
 
