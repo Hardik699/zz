@@ -756,15 +756,15 @@ export default function RMManagement() {
             </div>
 
             {/* Pagination Controls */}
-            <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between flex-wrap gap-4">
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-600 dark:text-slate-400">
+            <div className="px-6 py-5 border-t-2 border-teal-100 dark:border-teal-900/30 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800/50 dark:to-slate-800/30 flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                   Items per page:
                 </span>
                 <select
                   value={itemsPerPage}
                   onChange={(e) => handleItemsPerPageChange(e.target.value)}
-                  className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500 transition-all"
+                  className="px-3 py-2 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all font-medium"
                 >
                   <option value="10">10</option>
                   <option value="20">20</option>
@@ -772,26 +772,33 @@ export default function RMManagement() {
                 </select>
               </div>
 
-              <div className="flex items-center gap-4">
-                <span className="text-sm text-slate-600 dark:text-slate-400">
-                  {startIndex + 1} - {Math.min(endIndex, filteredRawMaterials.length)} of {filteredRawMaterials.length}
+              <div className="flex items-center gap-6">
+                <span className="text-sm text-slate-600 dark:text-slate-400 font-medium">
+                  <span className="font-semibold text-slate-900 dark:text-slate-200">
+                    {startIndex + 1}-{Math.min(endIndex, filteredRawMaterials.length)}
+                  </span>{" "}
+                  of{" "}
+                  <span className="font-semibold text-slate-900 dark:text-slate-200">
+                    {filteredRawMaterials.length}
+                  </span>
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <button
                     onClick={handlePreviousPage}
                     disabled={currentPage === 1}
-                    className="inline-flex items-center justify-center p-1.5 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center justify-center p-2 rounded-lg border-2 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-900/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                     title="Previous Page"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-sm text-slate-600 dark:text-slate-400 min-w-[60px] text-center">
-                    Page {currentPage} of {totalPages || 1}
+                  <span className="text-sm text-slate-600 dark:text-slate-400 font-medium min-w-[80px] text-center">
+                    Page <span className="font-bold text-slate-900 dark:text-slate-200">{currentPage}</span> of{" "}
+                    <span className="font-bold text-slate-900 dark:text-slate-200">{totalPages || 1}</span>
                   </span>
                   <button
                     onClick={handleNextPage}
                     disabled={currentPage === totalPages || totalPages === 0}
-                    className="inline-flex items-center justify-center p-1.5 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center justify-center p-2 rounded-lg border-2 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-900/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                     title="Next Page"
                   >
                     <ChevronRight className="w-4 h-4" />
