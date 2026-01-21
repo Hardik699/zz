@@ -479,7 +479,7 @@ export default function RMManagement() {
     <>
       <button
         onClick={() => navigate("/raw-materials/new")}
-        className="btn btn-primary whitespace-nowrap flex items-center gap-2 text-sm"
+        className="flex items-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:scale-105 whitespace-nowrap text-sm"
       >
         <Plus className="w-4 h-4" />
         <span>Add Raw Material</span>
