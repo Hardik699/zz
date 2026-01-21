@@ -1252,9 +1252,10 @@ export default function RMCManagement() {
                 </div>
 
                 {/* Add RM to Recipe Section */}
-                <div>
+                <div className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-700/30 dark:to-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700/50">
                   <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-semibold text-slate-900 dark:text-white">
+                    <h4 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <div className="w-1 h-6 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
                       Recipe Items
                     </h4>
                     {!showAddItemForm && (
