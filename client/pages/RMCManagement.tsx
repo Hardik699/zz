@@ -857,25 +857,22 @@ export default function RMCManagement() {
         )}
 
         {/* All Recipes Table */}
-        <div className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl shadow-lg overflow-hidden border border-slate-200/50 dark:border-slate-700/50 pt-2.5">
-          <div className="px-4 sm:px-6 md:px-8 py-3 sm:py-4 border-b-2 border-teal-100 dark:border-teal-900/50 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 flex items-center justify-between">
+        <div className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl shadow-lg overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
+          <div className="px-4 sm:px-6 md:px-8 py-4 sm:py-5 border-b-2 border-gradient-to-r from-teal-200 to-cyan-200 dark:border-teal-900/50 bg-gradient-to-r from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/50 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                All Recipes{" "}
-                <span className="text-teal-600 dark:text-teal-400">
-                  ({recipes.length})
-                </span>
-              </h2>
+              <div className="w-1.5 h-8 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                  All Recipes
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  <span className="text-teal-600 dark:text-teal-400 font-semibold">
+                    {recipes.length}
+                  </span>{" "}
+                  recipe{recipes.length !== 1 ? "s" : ""} found
+                </p>
+              </div>
             </div>
-            <button
-              onClick={() => navigate("/recipe/new")}
-              className="flex items-center gap-1 sm:gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 sm:py-2.5 px-3 sm:px-4 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <Plus className="w-4 sm:w-5 h-4 sm:h-5" />
-              <span className="hidden sm:inline">Add Recipe</span>
-              <span className="sm:hidden">Add</span>
-            </button>
           </div>
 
           {tableLoading ? (
