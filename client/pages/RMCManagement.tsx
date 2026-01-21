@@ -1192,8 +1192,8 @@ export default function RMCManagement() {
                     Raw Material Filter
                   </h4>
                   <div className="grid grid-cols-3 gap-4 mb-4">
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    <div className="bg-white/60 dark:bg-slate-900/30 rounded-lg p-4 border border-cyan-200/50 dark:border-cyan-900/30">
+                      <label className="block text-xs font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wide mb-2">
                         Category
                       </label>
                       <select
@@ -1202,7 +1202,7 @@ export default function RMCManagement() {
                           setFilterCategoryForRM(e.target.value);
                           setFilterSubCategoryForRM("");
                         }}
-                        className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full px-4 py-2.5 rounded-md bg-white dark:bg-slate-800 border-2 border-cyan-300 dark:border-cyan-900/50 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all font-medium"
                       >
                         <option value="">All Categories</option>
                         {categories.map((cat) => (
@@ -1213,8 +1213,8 @@ export default function RMCManagement() {
                       </select>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    <div className="bg-white/60 dark:bg-slate-900/30 rounded-lg p-4 border border-cyan-200/50 dark:border-cyan-900/30">
+                      <label className="block text-xs font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wide mb-2">
                         Sub Category
                       </label>
                       <select
@@ -1222,7 +1222,7 @@ export default function RMCManagement() {
                         onChange={(e) =>
                           setFilterSubCategoryForRM(e.target.value)
                         }
-                        className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full px-4 py-2.5 rounded-md bg-white dark:bg-slate-800 border-2 border-cyan-300 dark:border-cyan-900/50 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all font-medium"
                       >
                         <option value="">All Sub Categories</option>
                         {getFilteredSubCategories().map((subcat) => (
@@ -1233,8 +1233,8 @@ export default function RMCManagement() {
                       </select>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    <div className="bg-white/60 dark:bg-slate-900/30 rounded-lg p-4 border border-cyan-200/50 dark:border-cyan-900/30">
+                      <label className="block text-xs font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wide mb-2">
                         Search RM
                       </label>
                       <input
@@ -1242,7 +1242,7 @@ export default function RMCManagement() {
                         value={filterSearchRM}
                         onChange={(e) => setFilterSearchRM(e.target.value)}
                         placeholder="Search by RM name"
-                        className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full px-4 py-2.5 rounded-md bg-white dark:bg-slate-800 border-2 border-cyan-300 dark:border-cyan-900/50 text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all font-medium"
                       />
                     </div>
                   </div>
