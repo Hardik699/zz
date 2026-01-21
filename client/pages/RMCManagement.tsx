@@ -1654,7 +1654,7 @@ export default function RMCManagement() {
                       setRecipeItems([]);
                       setRecipeErrors({});
                     }}
-                    className="px-6 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold py-2.5 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                    className="px-6 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 font-semibold py-3 rounded-lg transition-all shadow-sm"
                   >
                     Cancel
                   </button>
