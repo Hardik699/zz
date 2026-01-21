@@ -1189,8 +1189,9 @@ export default function RMCManagement() {
                 </div>
 
                 {/* RM Filter Section */}
-                <div>
-                  <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+                <div className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-700/30 dark:to-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700/50">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                    <div className="w-1 h-6 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full"></div>
                     Raw Material Filter
                   </h4>
                   <div className="grid grid-cols-3 gap-4 mb-4">
