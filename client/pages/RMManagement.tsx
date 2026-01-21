@@ -558,9 +558,16 @@ export default function RMManagement() {
   );
 
   return (
-    <Layout title="RM Management" headerActions={headerActions}>
+    <Layout title="Raw Material Management">
       <>
-        <div className="space-y-3">
+        <PageHeader
+          title="Raw Material Management"
+          description="Manage all raw materials and track vendor prices"
+          breadcrumbs={[{ label: "Raw Material Management" }]}
+          icon={<Package className="w-6 h-6 text-teal-600 dark:text-teal-400" />}
+          actions={headerActions}
+        />
+        <div className="space-y-4">
           {/* Message Alert */}
           {message && (
             <div
