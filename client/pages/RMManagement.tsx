@@ -716,7 +716,7 @@ export default function RMManagement() {
                   {paginatedRawMaterials.map((rm) => (
                     <tr
                       key={rm._id}
-                      className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors"
+                      className="hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 dark:hover:from-slate-700/50 dark:hover:to-slate-700/30 transition-all group border-l-4 border-l-transparent hover:border-l-teal-500"
                     >
                       <td
                         className="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white cursor-pointer hover:text-teal-600 dark:hover:text-teal-400"
